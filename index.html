@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bom dia ☀️</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:linear-gradient(160deg,#ffe259,#ffa751);display:flex;align-items:center;justify-content:center;color:#3b2a10}
+.tela{width:min(88vw,380px);text-align:center;position:relative}
+#carregando .ico{font-size:72px;height:90px;transition:transform .3s}
+#carregando h2{font-size:20px;margin:14px 0 18px;min-height:52px}
+.barra{height:16px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden}
+#enche{height:100%;width:0;background:#3b2a10;border-radius:99px;transition:width .5s}
+#pct{margin-top:8px;font-size:14px;opacity:.7}
+#pronto{display:none}
+#pronto .sol{display:inline-block;font-size:90px}
+@keyframes gira{to{transform:rotate(360deg)}}
+#pronto h1{font-size:44px;margin:6px 0 10px;line-height:1.1}.nome{display:block;font-size:30px;margin-top:4px}
+#pronto p{font-size:18px;line-height:1.45}#pronto .volta{font-size:19px;margin-top:4px}#pronto .fim{margin-top:10px;font-size:22px;font-weight:700}.frase{margin-top:26px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.45)}.frase small{display:block;font-size:13px;opacity:.7;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="tela">
+  <div id="carregando">
+    <div class="ico" id="ico">😴</div>
+    <h2 id="passo">Iniciando o dia da Yasmin Suehiro…</h2>
+    <div class="barra"><div id="enche"></div></div>
+    <div id="pct">0%</div>
+  </div>
+  <div id="pronto">
+    <div class="sol">☀️</div>
+    <h1>Bom dia,<span class="nome">Yasmin Suehiro!</span></h1>
+    <p class="fim">Tenha um ótimo dia!</p>
+    <p class="volta">Boa volta pra casa! 🚗</p>
+    <div class="frase"><small>Frase do dia</small><p id="frase">Acordar cedo até que é tranquilo. O difícil é levantar 😅</p></div>
+  </div>
+</div>
+<script>
+const passos=[["😴","Iniciando o dia da Yasmin Suehiro…",8],["🔋","Carregando a energia…",27],["🦥","Removendo a preguiça…",48],
+ ["😎","Instalando o bom humor…",79],["🌤️","Ajustando o clima…",93],["✅","Pronto!",100]];
+let i=0;const $=id=>document.getElementById(id);
+function avanca(){const [ico,txt,p]=passos[i];$('ico').textContent=ico;$('passo').textContent=txt;$('enche').style.width=p+'%';$('pct').textContent=p+'%';
+ i++;if(i<passos.length)setTimeout(avanca,850);else setTimeout(fim,500)}
+function fim(){$('carregando').style.display='none';$('pronto').style.display='block'}
+const frases=["Acordar cedo até que é tranquilo. O difícil é levantar 😅","Não é preguiça, é modo economia de energia 🔋","Cinco minutinhos nunca são só cinco minutinhos ⏰","O corpo acordou. A alma ainda está no travesseiro 😴","Segunda-feira devia ser opcional 🙃","Acordei cheia de disposição… aí passou 😂","O despertador é o único que tem coragem de me acordar 😤"];
+const d=new Date(),dia=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);$('frase').textContent=frases[dia%frases.length];
+if(location.hash==='#pronto')fim();else setTimeout(avanca,250);
+</script>
+</body>
+</html>
