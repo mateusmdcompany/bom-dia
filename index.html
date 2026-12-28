@@ -45,8 +45,8 @@ let i=0;const $=id=>document.getElementById(id);
 function avanca(){const [ico,txt,p]=passos[i];$('ico').textContent=ico;$('passo').textContent=txt;$('enche').style.width=p+'%';$('pct').textContent=p+'%';
  i++;if(i<passos.length)setTimeout(avanca,1000);else setTimeout(fim,600)}
 function fim(){$('carregando').style.display='none';$('pronto').style.display='block'}
-const frases=["Acordar cedo até que é tranquilo. O difícil é levantar 😅","Não é preguiça, é modo economia de energia 🔋","Cinco minutinhos nunca são só cinco minutinhos ⏰","O corpo acordou. A alma ainda está no travesseiro 😴","Segunda-feira devia ser opcional 🙃","Acordei cheia de disposição… aí passou 😂","O despertador é o único que tem coragem de me acordar 😤"];
-const d=new Date(),dia=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);$('frase').textContent=frases[dia%frases.length];
+const frases=["Acordar cedo até que é tranquilo. O difícil é levantar 😅","Não é preguiça, é modo economia de energia 🔋","Cinco minutinhos nunca são só cinco minutinhos ⏰","O corpo acordou. A alma ainda está no travesseiro 😴","Acordei cheia de disposição… aí passou 😂","O despertador é o único que tem coragem de me acordar 😤"];
+const d=new Date(),dia=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);$('frase').textContent=d.getDay()===1?'Segunda-feira devia ser opcional 🙃':frases[dia%frases.length];
 if(location.hash==='#pronto')fim();else setTimeout(avanca,250);
 </script>
 </body>
